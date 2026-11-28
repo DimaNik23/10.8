@@ -1,0 +1,124 @@
+body {
+    font-family: Arial, sans-serif;
+    background-color: #f4f4f4;
+    padding: 30px;
+    color: #333;
+}
+
+form {
+    background-color: #fff;
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 5px;
+    box-shadow: 0 0 5px #999;
+}
+
+form label {
+    display: block;
+    margin-bottom: 20px;
+}
+
+form input[type="text"],
+form input[type="number"] {
+    width: 100%;
+    padding: 10px;
+    margin-top: 20px;
+    border-radius: 5px;
+    border: 1px solid #ddd;
+    box-sizing: border-box;
+}
+
+form input[type="checkbox"] {
+    display: block;
+    margin-bottom: 5px;
+}
+
+form input[type="submit"] {
+    width: 100%;
+    background-color: #333;
+    color: #fff;
+    padding: 10px 20px;
+    border: 0;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+form input[type="submit"]:hover {
+    background-color: #444;
+}
+
+.filter-container {
+    display: flex;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 20px;
+}
+
+.filter-form {
+    display: flex;
+    flex: 1;
+    gap: 10px;
+    margin: 0;
+}
+
+.filter-form input,
+.filter-form select {
+    width: 25%;
+    padding: 10px;
+    margin: 0;
+    border: 1px solid #ddd;
+    border-radius: 5px;
+    box-sizing: border-box;
+}
+
+.delete-all,
+.delete-button {
+    background-color: #e00019;
+    color: white;
+    padding: 10px 20px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+.delete-button {
+    width: 100%;
+}
+
+.delete-all:hover,
+.delete-button:hover {
+    background-color: #bf0015;
+}
+
+table {
+    width: 100%;
+    background-color: #fff;
+    text-align: left;
+    border-collapse: collapse;
+    box-shadow: 0 0 5px #999;
+}
+
+th, td {
+    padding: 15px;
+    border-bottom: 1px solid #ddd;
+}
+
+th {
+    background-color: #333;
+    color: #fff;
+}
+
+td {
+    vertical-align: middle;
+}
+
+.error,
+.server-error {
+    color: red;
+    white-space: pre-line;
+}
+
+.error:empty,
+.server-error:empty {
+    display: none;
+}

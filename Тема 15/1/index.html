@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Список фильмов</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <form class="film-form" novalidate>
+        <label>
+            Название:
+            <input type="text" name="title" required>
+        </label>
+
+        <label>
+            Жанр:
+            <input type="text" name="genre" required>
+        </label>
+
+        <label>
+            Год:
+            <input type="number" name="releaseYear" required>
+        </label>
+
+        <label>
+            <input type="checkbox" name="isWatched">
+            Успели посмотреть?
+        </label>
+
+        <p class="error"></p>
+
+        <input type="submit" value="Submit">
+    </form>
+
+    <div class="filter-container">
+        <form class="filter-form">
+            <input type="text" name="title" placeholder="Название фильма">
+            <input type="text" name="genre" placeholder="Жанр">
+            <input type="number" name="releaseYear" placeholder="Год релиза">
+
+            <select name="isWatched">
+                <option value="">Все</option>
+                <option value="true">Просмотренные</option>
+                <option value="false">Не просмотренные</option>
+            </select>
+        </form>
+
+        <button type="button" class="delete-all">Удалить всё</button>
+    </div>
+
+    <p class="server-error"></p>
+
+    <table class="film-table">
+        <thead>
+            <tr>
+                <th>Название</th>
+                <th>Жанр</th>
+                <th>Год</th>
+                <th>Успели посмотреть?</th>
+                <th>Действие</th>
+            </tr>
+        </thead>
+        <tbody class="film-tbody"></tbody>
+    </table>
+</body>
+</html>
