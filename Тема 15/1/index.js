@@ -1,7 +1,9 @@
 const apiUrl = "https://sb-film.skillbox.cc/films";
+const email = (prompt("Введите вашу электронную почту:") || "").trim();
+
 const headers = {
     "Content-Type": "application/json",
-    email: "ТВОЯ_ПОЧТА"
+    email
 };
 
 const form = document.querySelector(".film-form");
@@ -16,11 +18,31 @@ const dict = {
     year: val => +val > 0 && +val % 1 === 0
 };
 
-function validate(validators) {
+const validators = [
+    {
+        field: "title",
+        checkers: ["required"],
+        error: "Введите название фильма!"
+    },
+    {
+        field: "genre",
+        checkers: ["required"],
+        error: "Введите жанр фильма!"
+    },
+    {
+        field: "releaseYear",
+        checkers: ["required", "year"],
+        error: "Введите правильный год выпуска!"
+    }
+];
+
+function validate(fields) {
     const errors = [];
 
     validators.forEach(el => {
-        const invalid = el.checkers.some(checker => !dict[checker](el.value));
+        const invalid = el.checkers.some(checker => {
+            return !dict[checker](fields[el.field]);
+        });
 
         if (invalid) {
             errors.push(el.error);
@@ -33,13 +55,13 @@ function validate(validators) {
 }
 
 async function request(url, options = {}) {
-    if (headers.email === "ТВОЯ_ПОЧТА") {
-        throw new Error("Укажите свою электронную почту в script.js!");
+    if (!email) {
+        throw new Error("Введите электронную почту и обновите страницу!");
     }
 
     const response = await fetch(url, {
         ...options,
-        headers: headers
+        headers
     });
 
     if (!response.ok) {
@@ -52,39 +74,25 @@ async function request(url, options = {}) {
 async function handleFormSubmit(event) {
     event.preventDefault();
 
-    const data = new FormData(form);
+    const formData = new FormData(form);
+    const fields = Object.fromEntries(formData);
 
-    const title = data.get("title").trim();
-    const genre = data.get("genre").trim();
-    const releaseYear = data.get("releaseYear");
+    Object.entries(fields).forEach(([name, value]) => {
+        fields[name] = value.trim();
+    });
 
-    const validators = [
-        {
-            value: title,
-            checkers: ["required"],
-            error: "Введите название фильма!"
-        },
-        {
-            value: genre,
-            checkers: ["required"],
-            error: "Введите жанр фильма!"
-        },
-        {
-            value: releaseYear,
-            checkers: ["required", "year"],
-            error: "Введите правильный год выпуска!"
-        }
-    ];
-
-    if (!validate(validators)) {
+    if (!validate(fields)) {
         return;
     }
 
+    const { title, genre, releaseYear } = fields;
+    const isWatched = formData.has("isWatched");
+
     const film = {
-        title: title,
-        genre: genre,
-        releaseYear: releaseYear,
-        isWatched: data.has("isWatched")
+        title,
+        genre,
+        releaseYear,
+        isWatched
     };
 
     try {
@@ -136,10 +144,10 @@ let requestId = 0;
 
 async function renderTable() {
     const currentId = ++requestId;
-    const data = new FormData(filterForm);
+    const formData = new FormData(filterForm);
     const params = new URLSearchParams();
 
-    data.forEach((value, name) => {
+    formData.forEach((value, name) => {
         if (value.trim() !== "") {
             params.set(name, value.trim());
         }
