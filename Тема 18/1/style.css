@@ -1,0 +1,24 @@
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: white;
+}
+
+.gallery {
+    max-width: 900px;
+    margin: 20px auto;
+    padding: 0 10px;
+}
+
+.row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 20px;
+}
+
+.row img {
+    height: 150px;
+    max-width: 100%;
+    object-fit: contain;
+}
