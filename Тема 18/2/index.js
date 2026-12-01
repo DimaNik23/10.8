@@ -1,33 +1,22 @@
 const progressBar = document.querySelector(".progress-bar");
 const timer = document.querySelector(".timer");
 
-let frame;
-
 function progress(time) {
     time = Math.max(2, time);
-    cancelAnimationFrame(frame);
-
-    progressBar.style.transform = "scaleX(0)";
-    timer.textContent = "0 с";
-
-    const start = performance.now();
     let seconds = 0;
 
-    function update(now) {
-        const elapsed = Math.max(0, Math.min(time, (now - start) / 1000));
+    progressBar.style.animation = `fill ${time}s linear forwards`;
+    timer.textContent = "0 с";
 
-        progressBar.style.transform = `scaleX(${elapsed / time})`;
-        if (Math.floor(elapsed) !== seconds) {
-            seconds = Math.floor(elapsed);
-            timer.textContent = `${seconds} с`;
-        }
+    const interval = setInterval(() => {
+        seconds = Math.min(seconds + 1, Math.floor(time));
+        timer.textContent = `${seconds} с`;
+    }, 1000);
 
-        if (elapsed < time) {
-            frame = requestAnimationFrame(update);
-        }
-    }
-
-    frame = requestAnimationFrame(update);
+    progressBar.addEventListener("animationend", () => {
+        clearInterval(interval);
+        timer.textContent = `${Math.floor(time)} с`;
+    }, { once: true });
 }
 
 progress(5);

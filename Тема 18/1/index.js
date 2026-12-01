@@ -1,23 +1,19 @@
 const gallery = document.querySelector(".gallery");
 
-function getCats() {
-    return new Promise(resolve => {
-        const time = Math.floor(Math.random() * 3001) + 2000;
+function mockRequest(images) {
+    const time = Math.floor(Math.random() * 3001) + 2000;
 
-        setTimeout(() => {
-            resolve(["img/cat1.jpg", "img/cat2.jpg", "img/cat3.jpg"]);
-        }, time);
+    return new Promise(resolve => {
+        setTimeout(() => resolve(images), time);
     });
 }
 
-function getDogs() {
-    return new Promise(resolve => {
-        const time = Math.floor(Math.random() * 3001) + 2000;
+function getCats() {
+    return mockRequest(["img/cat1.jpg", "img/cat2.jpg", "img/cat3.jpg"]);
+}
 
-        setTimeout(() => {
-            resolve(["img/dog1.jpg", "img/dog2.jpg", "img/dog3.jpg"]);
-        }, time);
-    });
+function getDogs() {
+    return mockRequest(["img/dog1.jpg", "img/dog2.jpg", "img/dog3.jpg"]);
 }
 
 function showImages(images) {

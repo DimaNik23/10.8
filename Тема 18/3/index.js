@@ -11,24 +11,17 @@ function progress(time, block) {
     block.appendChild(progressBar);
     block.appendChild(timer);
 
-    const start = performance.now();
-    let frame;
+    progressBar.style.animation = `fill ${time}s linear forwards`;
+    let seconds = 0;
 
-    function update(now) {
-        const elapsed = Math.max(0, Math.min(time, (now - start) / 1000));
-
-        progressBar.style.transform = `scaleX(${elapsed / time})`;
-        timer.textContent = `${Math.floor(elapsed)} с`;
-
-        if (elapsed < time) {
-            frame = requestAnimationFrame(update);
-        }
-    }
-
-    frame = requestAnimationFrame(update);
+    const interval = setInterval(() => {
+        seconds = Math.min(seconds + 1, time);
+        timer.textContent = `${seconds} с`;
+    }, 1000);
 
     return () => {
-        cancelAnimationFrame(frame);
+        clearInterval(interval);
+        progressBar.style.animation = "none";
         progressBar.style.transform = "scaleX(1)";
         timer.textContent = `${time} с`;
     };
@@ -78,14 +71,9 @@ function showImages(images, block) {
     });
 }
 
-const catsBlock = createBlock();
+function loadImages(request) {
+    const block = createBlock();
+    return request(block).then(images => showImages(images, block));
+}
 
-getCats(catsBlock).then(images => {
-    showImages(images, catsBlock);
-
-    const dogsBlock = createBlock();
-
-    return getDogs(dogsBlock).then(images => {
-        showImages(images, dogsBlock);
-    });
-});
+loadImages(getCats).then(() => loadImages(getDogs));

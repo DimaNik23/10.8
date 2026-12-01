@@ -22,3 +22,9 @@ body {
 .timer {
     font-size: 16px;
 }
+
+@keyframes fill {
+    to {
+        transform: scaleX(1);
+    }
+}
