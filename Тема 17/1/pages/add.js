@@ -2,7 +2,12 @@ import { getItems, saveItems } from "../storage.js";
 
 const dict = {
     required: val => val.trim().length > 0,
-    weight: val => isFinite(+val) && +val > 0
+    naturalNumber: val => Number.isInteger(+val) && +val > 0,
+    date: val => {
+        const date = new Date(val);
+        return /^\d{4}-\d{2}-\d{2}$/.test(val) &&
+            !isNaN(date.getTime()) && date.toISOString().slice(0, 10) === val;
+    }
 };
 
 const validators = [
@@ -18,13 +23,13 @@ const validators = [
     },
     {
         field: "weight",
-        checkers: ["required", "weight"],
-        error: "Введите правильный вес!"
+        checkers: ["required", "naturalNumber"],
+        error: "Введите положительный целый вес!"
     },
     {
         field: "date",
-        checkers: ["required"],
-        error: "Укажите время хранения!"
+        checkers: ["required", "date"],
+        error: "Укажите правильную дату хранения!"
     }
 ];
 
@@ -54,7 +59,7 @@ export default function renderAdd(navigate) {
         <form class="add-form" novalidate>
             <input type="text" name="name" placeholder="Название" required>
             <input type="text" name="shelf" placeholder="Полка" required>
-            <input type="number" name="weight" placeholder="Вес" step="any" required>
+            <input type="number" name="weight" placeholder="Вес" step="1" min="1" required>
             <input type="date" name="date" required>
 
             <p class="error"></p>

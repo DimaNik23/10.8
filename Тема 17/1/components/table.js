@@ -6,10 +6,10 @@ export function createTable(items) {
     table.innerHTML = `
         <thead>
             <tr>
-                <th><button class="sort-button" data-field="name">Название</button></th>
-                <th><button class="sort-button" data-field="shelf">Полка</button></th>
-                <th><button class="sort-button" data-field="weight">Вес</button></th>
-                <th><button class="sort-button" data-field="date">Время хранения</button></th>
+                <th><button class="sort-button" data-action="sort" data-field="name">Название</button></th>
+                <th><button class="sort-button" data-action="sort" data-field="shelf">Полка</button></th>
+                <th><button class="sort-button" data-action="sort" data-field="weight">Вес</button></th>
+                <th><button class="sort-button" data-action="sort" data-field="date">Время хранения</button></th>
                 <th></th>
             </tr>
         </thead>
@@ -34,6 +34,7 @@ export function createTable(items) {
 
         button.textContent = "Удалить";
         button.classList.add("delete-button");
+        button.dataset.action = "delete";
 
         actions.appendChild(button);
         row.appendChild(actions);
@@ -49,34 +50,41 @@ export function createTable(items) {
         });
     }
 
-    table.addEventListener("click", event => {
-        const sortButton = event.target.closest(".sort-button");
-        const deleteButton = event.target.closest(".delete-button");
-
-        if (sortButton) {
-            const field = sortButton.dataset.field;
+    const actions = {
+        sort: button => {
+            const field = button.dataset.field;
 
             items.sort((a, b) => {
-                if (field === "weight") {
-                    return a.weight - b.weight;
+                const first = a[field];
+                const second = b[field];
+
+                if (!isNaN(first) && !isNaN(second)) {
+                    return first - second;
                 }
 
-                return a[field].localeCompare(b[field], "ru", {
+                return String(first).localeCompare(String(second), "ru", {
                     numeric: true
                 });
             });
 
             saveItems(items);
             renderRows();
-        }
-
-        if (deleteButton) {
-            const row = deleteButton.closest("tr");
+        },
+        delete: button => {
+            const row = button.closest("tr");
             const index = row.sectionRowIndex;
 
             items.splice(index, 1);
             saveItems(items);
             row.remove();
+        }
+    };
+
+    table.addEventListener("click", event => {
+        const button = event.target.closest("button[data-action]");
+
+        if (button) {
+            actions[button.dataset.action](button);
         }
     });
 

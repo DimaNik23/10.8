@@ -10,18 +10,7 @@ const pages = {
 async function navigate(page) {
     app.replaceChildren(createPreloader());
 
-    let module;
-
-    try {
-        [module] = await Promise.all([
-            pages[page](),
-            new Promise(resolve => setTimeout(resolve, 300))
-        ]);
-    } catch (error) {
-        app.textContent = "Не удалось загрузить страницу";
-        console.error(error);
-        return;
-    }
+    const module = await pages[page]();
 
     app.replaceChildren(module.default(navigate));
 }
